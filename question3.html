@@ -1,70 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Level-3</title>
-    <link rel="stylesheet" href="question2.css">
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level-3</title>
+  <link rel="stylesheet" href="question2.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    crossorigin="anonymous" />
 </head>
+
 <body>
-    <div class="container">
-        <div class="screen active" id="starting">
-            <h1>Quizz Time...!</h1>
-             <h2>Level-3</h2>
-            <p>Test ur knowledge with these interesting questions...!</p><br>
-            <button id="starting-btn">Start Quiz</button>
-        </div>
+<div class="container">
 
-        <div class="screen" id="quizstart">
+  <div class="screen active" id="starting">
+    <h1>Quizz Time...!</h1>
+    <h2>Level-3</h2>
+    <p>Test ur knowledge with these interesting questions...!</p><br>
+    <button id="starting-btn">Start Quiz</button>
+  </div>
 
-            <div class="quiz-header">
-                <h2 id="questiontext">Question goes here</h2>
-                <div class="quiz-info">
-                    <p>Question <span id="present-qsn">1</span> of <span id="all-qns">5</span></p>
-                    <p>score : <span id="score">0</span></p>
-                </div>
-            </div>
-
-            <div id="answers-box" class="answers-box"></div>
-
-            <div class="progress-bar">
-                <div class="progress" id="progress"></div>
-            </div>
-
-        </div>
-
-        <div id="results" class="screen">
-            <h1>Quiz Results</h1>
-            <div class="result-info">
-                <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
-                <div id="result-message">Good Job...!</div>
-            </div>
-            <button id="restart-btn">Restart Quiz</button>
-            <button onclick="Next()">Next Level <i class="fa-solid fa-arrow-right"></i></button> <br><br>
-            <button onclick="Home()" id="restart-btn">Go To Home</button>
-        </div>
-
+  <div class="screen" id="quizstart">
+    <div class="quiz-header">
+      <h2 id="questiontext">Question goes here</h2>
+      <div class="quiz-info">
+        <p>Question <span id="present-qsn">1</span> of <span id="all-qns">5</span></p>
+        <p>score : <span id="score">0</span></p>
+      </div>
     </div>
-    
-    
-    
-    <script>
-        const startScreen = document.getElementById("starting");
-        const resultScreen = document.getElementById("results");
-        const startButton = document.getElementById("starting-btn");
-        const questionText = document.getElementById("questiontext");
-        const answersContainer = document.getElementById("answers-box");
-        const currentQuestionSpan = document.getElementById("present-qsn");
-        const totalQuestionsSpan = document.getElementById("all-qns");
-        const scoreSpan = document.getElementById("score");
-        const finalScoreSpan = document.getElementById("final-score");
-        const maxScoreSpan = document.getElementById("max-score");
-        const resultMessage = document.getElementById("result-message");
-        const restartButton = document.getElementById("restart-btn");
-        const progressBar = document.getElementById("progress");
-        const quizScreen = document.getElementById("quizstart");
-const quizQuestions = [
+
+    <div id="answers-box" class="answers-box"></div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <div id="results" class="screen">
+    <h1>Quiz Results</h1>
+    <div class="result-info">
+      <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
+      <div id="result-message">Good Job...!</div>
+    </div>
+    <button id="restart-btn">Restart Quiz</button>
+    <button onclick="Next()">Next Level <i class="fa-solid fa-arrow-right"></i></button><br><br>
+    <button onclick="Home()">Go To Home</button>
+  </div>
+
+</div>
+
+<script>
+const startScreen = document.getElementById("starting");
+const quizScreen = document.getElementById("quizstart");
+const resultScreen = document.getElementById("results");
+
+const startButton = document.getElementById("starting-btn");
+const restartButton = document.getElementById("restart-btn");
+
+const questionText = document.getElementById("questiontext");
+const answersContainer = document.getElementById("answers-box");
+
+const currentQuestionSpan = document.getElementById("present-qsn");
+const totalQuestionsSpan = document.getElementById("all-qns");
+
+const scoreSpan = document.getElementById("score");
+const finalScoreSpan = document.getElementById("final-score");
+const maxScoreSpan = document.getElementById("max-score");
+
+const resultMessage = document.getElementById("result-message");
+const progressBar = document.getElementById("progress");
+
+const questionPool = [
   {
     question: "Which animal is known as the King of the Jungle?",
     answers: [
@@ -157,12 +163,24 @@ const quizQuestions = [
   },
 ];
 
+const QUESTIONS_PER_LEVEL = 5;
+
+let quizQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let answersDisabled = false;
 
-totalQuestionsSpan.textContent = quizQuestions.length;
-maxScoreSpan.textContent = quizQuestions.length;
+function getRandomQuestions(pool, count) {
+  const indexSet = new Set();
+  const selected = [];
+
+  while (indexSet.size < count) {
+    indexSet.add(Math.floor(Math.random() * pool.length));
+  }
+
+  indexSet.forEach(i => selected.push(pool[i]));
+  return selected;
+}
 
 startButton.addEventListener("click", startQuiz);
 restartButton.addEventListener("click", restartQuiz);
@@ -170,97 +188,86 @@ restartButton.addEventListener("click", restartQuiz);
 function startQuiz() {
   currentQuestionIndex = 0;
   score = 0;
+  answersDisabled = false;
+
+  quizQuestions = getRandomQuestions(questionPool, QUESTIONS_PER_LEVEL);
+
+  totalQuestionsSpan.textContent = quizQuestions.length;
+  maxScoreSpan.textContent = quizQuestions.length;
   scoreSpan.textContent = 0;
 
   startScreen.classList.remove("active");
+  resultScreen.classList.remove("active");
   quizScreen.classList.add("active");
-  showQuestion()
-}
-function showQuestion(){
-    answersDisabled=false;
-    const currentQuestion=quizQuestions[currentQuestionIndex]
-    currentQuestionSpan.textContent=currentQuestionIndex+1;
-    const progresspercent=(currentQuestionIndex/quizQuestions.length)*100;
-    progressBar.style.width=progresspercent+"%";
-    questionText.textContent=currentQuestion.question
 
-    answersContainer.innerHTML="";
-
-    currentQuestion.answers.forEach(answer =>{
-        const button =document.createElement("button")
-        button.textContent=answer.text
-        button.classList.add("answer-btn")
-        // its a property of a button element that allows to store the customedata.
-        button.dataset.correct=answer.correct
-
-        button.addEventListener("click",selectAnswer)
-        answersContainer.appendChild(button)
-    })
+  showQuestion();
 }
 
-function selectAnswer(event){
-    if(answersDisabled) return
+function showQuestion() {
+  answersDisabled = false;
 
-    answersDisabled=true
+  const q = quizQuestions[currentQuestionIndex];
+  questionText.textContent = q.question;
+  currentQuestionSpan.textContent = currentQuestionIndex + 1;
 
-    const selectedButton =event.target;
-    const isCorrect=selectedButton.dataset.correct ==="true"
+  progressBar.style.width =
+    (currentQuestionIndex / quizQuestions.length) * 100 + "%";
 
-    Array.from(answersContainer.children).forEach(button =>{
-        if(button.dataset.correct ==="true"){
-            button.classList.add("correct");
-        }else{
-            button.classList.add("incorrect");
-        }
-    })
+  answersContainer.innerHTML = "";
 
-    if(isCorrect){
-        score++;
-        scoreSpan.textContent=score
-    }
-
-    setTimeout(()=>{
-        currentQuestionIndex++;
-
-        if(currentQuestionIndex<quizQuestions.length){
-            showQuestion()
-        }
-        else{
-            showResult()
-        }
-    },1000)
+  q.answers.forEach(ans => {
+    const btn = document.createElement("button");
+    btn.textContent = ans.text;
+    btn.classList.add("answer-btn");
+    btn.dataset.correct = ans.correct;
+    btn.addEventListener("click", selectAnswer);
+    answersContainer.appendChild(btn);
+  });
 }
 
-function showResult(){
-    quizScreen.classList.remove("active")
-    resultScreen.classList.add("active")
+function selectAnswer(e) {
+  if (answersDisabled) return;
+  answersDisabled = true;
 
-    finalScoreSpan.textContent=score;
-    
-    const percentage =(score/quizQuestions.length) *100
-    if (percentage === 100) {
-    resultMessage.textContent = "Perfect! You're a genius!";
-  } else if (percentage >= 80) {
-    resultMessage.textContent = "Great job! You know your stuff!";
-  } else if (percentage >= 60) {
-    resultMessage.textContent = "Good effort! Keep learning!";
-  } else if (percentage >= 40) {
-    resultMessage.textContent = "Ur almost near to fail concentrate on ur study";
-  } else {
-    resultMessage.textContent = "U performed very poor school ki poe sadukooo 1st";
+  const isCorrect = e.target.dataset.correct === "true";
+
+  [...answersContainer.children].forEach(btn => {
+    btn.classList.add(
+      btn.dataset.correct === "true" ? "correct" : "incorrect"
+    );
+  });
+
+  if (isCorrect) {
+    score++;
+    scoreSpan.textContent = score;
   }
+
+  setTimeout(() => {
+    currentQuestionIndex++;
+    currentQuestionIndex < quizQuestions.length
+      ? showQuestion()
+      : showResult();
+  }, 1000);
 }
 
-function Home(){
-    window.open("quiz-levels.html","_self")
+function showResult() {
+  quizScreen.classList.remove("active");
+  resultScreen.classList.add("active");
+
+  finalScoreSpan.textContent = score;
+  const percent = (score / quizQuestions.length) * 100;
+
+  if (percent === 100) resultMessage.textContent = "Perfect! You're a genius!";
+  else if (percent >= 80) resultMessage.textContent = "Great job!";
+  else if (percent >= 60) resultMessage.textContent = "Good effort!";
+  else if (percent >= 40) resultMessage.textContent = "Needs improvement!";
+  else resultMessage.textContent = "Very poor performance!";
 }
-function restartQuiz(){
-   resultScreen.classList.remove("active");
-  startQuiz();
-}
-function Next(){
-  window.open("question4.html","_self")
-}
-    </script>
+
+function restartQuiz() { startQuiz(); }
+function Home() { window.open("quiz-levels.html", "_self"); }
+function Next() { window.open("question4.html", "_self"); }
+</script>
+
 </body>
 </html>
