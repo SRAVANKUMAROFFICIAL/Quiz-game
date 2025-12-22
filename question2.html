@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level-2</title>
+  <link rel="stylesheet" href="question2.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    crossorigin="anonymous" />
+</head>
+<body>
+
+<div class="container">
+
+  <div class="screen active" id="starting">
+    <h1>Quizz Time...!</h1>
+    <h2>Level-2</h2>
+    <p>Test ur knowledge with these interesting questions...!</p><br>
+    <button id="starting-btn">Start Quiz</button>
+  </div>
+
+  <div class="screen" id="quizstart">
+    <div class="quiz-header">
+      <h2 id="questiontext">Question goes here</h2>
+      <div class="quiz-info">
+        <p>Question <span id="present-qsn">1</span> of <span id="all-qns">5</span></p>
+        <p>score : <span id="score">0</span></p>
+      </div>
+    </div>
+
+    <div id="answers-box" class="answers-box"></div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <div id="results" class="screen">
+    <h1>Quiz Results</h1>
+    <div class="result-info">
+      <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
+      <div id="result-message">Good Job...!</div>
+    </div>
+    <button id="restart-btn">Restart Quiz</button>
+    <button onclick="Next()">Next Level <i class="fa-solid fa-arrow-right"></i></button><br><br>
+    <button onclick="Home()">Go To Home</button>
+  </div>
+
+</div>
+
+<script>
+const startScreen = document.getElementById("starting");
+const quizScreen = document.getElementById("quizstart");
+const resultScreen = document.getElementById("results");
+const startButton = document.getElementById("starting-btn");
+const restartButton = document.getElementById("restart-btn");
+const questionText = document.getElementById("questiontext");
+const answersContainer = document.getElementById("answers-box");
+const currentQuestionSpan = document.getElementById("present-qsn");
+const totalQuestionsSpan = document.getElementById("all-qns");
+const scoreSpan = document.getElementById("score");
+const finalScoreSpan = document.getElementById("final-score");
+const maxScoreSpan = document.getElementById("max-score");
+const resultMessage = document.getElementById("result-message");
+const progressBar = document.getElementById("progress");
+
+const questionPool = [
+  {
+    question: "Which country is home to the Great Pyramid of Giza?",
+    answers: [
+      { text: "India", correct: false },
+      { text: "China", correct: false },
+      { text: "Egypt", correct: true },
+      { text: "Mexico", correct: false },
+    ],
+  },
+  {
+    question: "Which organ pumps blood throughout the human body?",
+    answers: [
+      { text: "Heart", correct: true },
+      { text: "Brain", correct: false },
+      { text: "Liver", correct: false },
+      { text: "Lungs", correct: false },
+    ],
+  },
+  {
+    question: "What is the boiling point of water in Celsius?",
+    answers: [
+      { text: "50°C", correct: false },
+      { text: "75°C", correct: false },
+      { text: "100°C", correct: true },
+      { text: "150°C", correct: false },
+    ],
+  },
+  {
+    question: "Which shape has 3 sides?",
+    answers: [
+      { text: "Square", correct: false },
+      { text: "Circle", correct: false },
+      { text: "Triangle", correct: true },
+      { text: "Hexagon", correct: false },
+    ],
+  },
+  {
+    question: "Which is the largest mammal in the world?",
+    answers: [
+      { text: "Elephant", correct: false },
+      { text: "Blue Whale", correct: true },
+      { text: "Giraffe", correct: false },
+      { text: "Rhino", correct: false },
+    ],
+  },
+  {
+    question: "How many continents are there?",
+    answers: [
+      { text: "5", correct: false },
+      { text: "6", correct: false },
+      { text: "7", correct: true },
+      { text: "8", correct: false },
+    ],
+  },
+];
+
+const QUESTIONS_PER_LEVEL = 5;
+
+let quizQuestions = [];
+let currentQuestionIndex = 0;
+let score = 0;
+let answersDisabled = false;
+
+function getRandomQuestions(pool, count) {
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+}
+
+startButton.addEventListener("click", startQuiz);
+restartButton.addEventListener("click", restartQuiz);
+
+function startQuiz() {
+  currentQuestionIndex = 0;
+  score = 0;
+  answersDisabled = false;
+
+  quizQuestions = getRandomQuestions(questionPool, QUESTIONS_PER_LEVEL);
+
+  totalQuestionsSpan.textContent = quizQuestions.length;
+  maxScoreSpan.textContent = quizQuestions.length;
+  scoreSpan.textContent = 0;
+
+  startScreen.classList.remove("active");
+  resultScreen.classList.remove("active");
+  quizScreen.classList.add("active");
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answersDisabled = false;
+
+  const currentQuestion = quizQuestions[currentQuestionIndex];
+  questionText.textContent = currentQuestion.question;
+  currentQuestionSpan.textContent = currentQuestionIndex + 1;
+
+  progressBar.style.width =
+    (currentQuestionIndex / quizQuestions.length) * 100 + "%";
+
+  answersContainer.innerHTML = "";
+
+  currentQuestion.answers.forEach(answer => {
+    const button = document.createElement("button");
+    button.textContent = answer.text;
+    button.classList.add("answer-btn");
+    button.dataset.correct = answer.correct;
+    button.addEventListener("click", selectAnswer);
+    answersContainer.appendChild(button);
+  });
+}
+
+function selectAnswer(event) {
+  if (answersDisabled) return;
+  answersDisabled = true;
+
+  const isCorrect = event.target.dataset.correct === "true";
+
+  [...answersContainer.children].forEach(btn => {
+    btn.classList.add(
+      btn.dataset.correct === "true" ? "correct" : "incorrect"
+    );
+  });
+
+  if (isCorrect) {
+    score++;
+    scoreSpan.textContent = score;
+  }
+
+  setTimeout(() => {
+    currentQuestionIndex++;
+    currentQuestionIndex < quizQuestions.length
+      ? showQuestion()
+      : showResult();
+  }, 1000);
+}
+
+function showResult() {
+  quizScreen.classList.remove("active");
+  resultScreen.classList.add("active");
+
+  finalScoreSpan.textContent = score;
+  const percentage = (score / quizQuestions.length) * 100;
+
+  if (percentage === 100) resultMessage.textContent = "Perfect! You're a genius!";
+  else if (percentage >= 80) resultMessage.textContent = "Great job!";
+  else if (percentage >= 60) resultMessage.textContent = "Good effort!";
+  else if (percentage >= 40) resultMessage.textContent = "Needs improvement!";
+  else resultMessage.textContent = "Very poor performance!";
+}
+
+function restartQuiz() {
+  startQuiz();
+}
+function Home() {
+  window.open("quiz-levels.html", "_self");
+}
+function Next() {
+  window.open("question3.html", "_self");
+}
+</script>
+
+</body>
+</html>

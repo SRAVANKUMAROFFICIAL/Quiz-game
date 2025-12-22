@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#sec1{
+    margin-top: 3%;
+    border: 2px solid;
+    border-radius: 8px;
+    height: 500px;
+    width: 280px;
+    display: flex;
+    justify-content: center;
+   
+}
+button{
+    height: 40px;
+    width: 90px;
+    cursor: pointer;
+    border-radius: 15px;
+}
+button:hover{
+  background-color: black;
+  color: chocolate;
+}

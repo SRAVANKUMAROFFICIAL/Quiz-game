@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level-3</title>
+    <link rel="stylesheet" href="question2.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <div class="screen active" id="starting">
+            <h1>Quizz Time...!</h1>
+             <h2>Level-3</h2>
+            <p>Test ur knowledge with these interesting questions...!</p><br>
+            <button id="starting-btn">Start Quiz</button>
+        </div>
+
+        <div class="screen" id="quizstart">
+
+            <div class="quiz-header">
+                <h2 id="questiontext">Question goes here</h2>
+                <div class="quiz-info">
+                    <p>Question <span id="present-qsn">1</span> of <span id="all-qns">5</span></p>
+                    <p>score : <span id="score">0</span></p>
+                </div>
+            </div>
+
+            <div id="answers-box" class="answers-box"></div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+        </div>
+
+        <div id="results" class="screen">
+            <h1>Quiz Results</h1>
+            <div class="result-info">
+                <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
+                <div id="result-message">Good Job...!</div>
+            </div>
+            <button id="restart-btn">Restart Quiz</button>
+            <button onclick="Next()">Next Level <i class="fa-solid fa-arrow-right"></i></button> <br><br>
+            <button onclick="Home()" id="restart-btn">Go To Home</button>
+        </div>
+
+    </div>
+    
+    
+    
+    <script>
+        const startScreen = document.getElementById("starting");
+        const resultScreen = document.getElementById("results");
+        const startButton = document.getElementById("starting-btn");
+        const questionText = document.getElementById("questiontext");
+        const answersContainer = document.getElementById("answers-box");
+        const currentQuestionSpan = document.getElementById("present-qsn");
+        const totalQuestionsSpan = document.getElementById("all-qns");
+        const scoreSpan = document.getElementById("score");
+        const finalScoreSpan = document.getElementById("final-score");
+        const maxScoreSpan = document.getElementById("max-score");
+        const resultMessage = document.getElementById("result-message");
+        const restartButton = document.getElementById("restart-btn");
+        const progressBar = document.getElementById("progress");
+        const quizScreen = document.getElementById("quizstart");
+const quizQuestions = [
+  {
+    question: "Which animal is known as the King of the Jungle?",
+    answers: [
+      { text: "Tiger", correct: false },
+      { text: "Lion", correct: true },
+      { text: "Elephant", correct: false },
+      { text: "Giraffe", correct: false },
+    ],
+  },
+  {
+    question: "Which gas do plants absorb from the atmosphere?",
+    answers: [
+      { text: "Oxygen", correct: false },
+      { text: "Carbon Dioxide", correct: true },
+      { text: "Nitrogen", correct: false },
+      { text: "Helium", correct: false },
+    ],
+  },
+  {
+    question: "Which continent is the largest in the world?",
+    answers: [
+      { text: "Africa", correct: false },
+      { text: "Asia", correct: true },
+      { text: "North America", correct: false },
+      { text: "Europe", correct: false },
+    ],
+  },
+  {
+    question: "Who invented the light bulb?",
+    answers: [
+      { text: "Nikola Tesla", correct: false },
+      { text: "Alexander Graham Bell", correct: false },
+      { text: "Thomas Edison", correct: true },
+      { text: "Isaac Newton", correct: false },
+    ],
+  },
+  {
+    question: "Which is the fastest land animal?",
+    answers: [
+      { text: "Horse", correct: false },
+      { text: "Cheetah", correct: true },
+      { text: "Lion", correct: false },
+      { text: "Leopard", correct: false },
+    ],
+  },
+  {
+    question: "How many planets are in our solar system?",
+    answers: [
+      { text: "7", correct: false },
+      { text: "8", correct: true },
+      { text: "9", correct: false },
+      { text: "10", correct: false },
+    ],
+  },
+  {
+    question: "Which country invented Pizza?",
+    answers: [
+      { text: "Italy", correct: true },
+      { text: "USA", correct: false },
+      { text: "Spain", correct: false },
+      { text: "France", correct: false },
+    ],
+  },
+  {
+    question: "What is the hardest natural substance?",
+    answers: [
+      { text: "Gold", correct: false },
+      { text: "Iron", correct: false },
+      { text: "Diamond", correct: true },
+      { text: "Silver", correct: false },
+    ],
+  },
+  {
+    question: "Which planet is closest to the Sun?",
+    answers: [
+      { text: "Earth", correct: false },
+      { text: "Venus", correct: false },
+      { text: "Mercury", correct: true },
+      { text: "Mars", correct: false },
+    ],
+  },
+  {
+    question: "Which is the longest river in the world?",
+    answers: [
+      { text: "Amazon River", correct: true },
+      { text: "Nile River", correct: false },
+      { text: "Yangtze River", correct: false },
+      { text: "Ganga River", correct: false },
+    ],
+  },
+];
+
+let currentQuestionIndex = 0;
+let score = 0;
+let answersDisabled = false;
+
+totalQuestionsSpan.textContent = quizQuestions.length;
+maxScoreSpan.textContent = quizQuestions.length;
+
+startButton.addEventListener("click", startQuiz);
+restartButton.addEventListener("click", restartQuiz);
+
+function startQuiz() {
+  currentQuestionIndex = 0;
+  score = 0;
+  scoreSpan.textContent = 0;
+
+  startScreen.classList.remove("active");
+  quizScreen.classList.add("active");
+  showQuestion()
+}
+function showQuestion(){
+    answersDisabled=false;
+    const currentQuestion=quizQuestions[currentQuestionIndex]
+    currentQuestionSpan.textContent=currentQuestionIndex+1;
+    const progresspercent=(currentQuestionIndex/quizQuestions.length)*100;
+    progressBar.style.width=progresspercent+"%";
+    questionText.textContent=currentQuestion.question
+
+    answersContainer.innerHTML="";
+
+    currentQuestion.answers.forEach(answer =>{
+        const button =document.createElement("button")
+        button.textContent=answer.text
+        button.classList.add("answer-btn")
+        // its a property of a button element that allows to store the customedata.
+        button.dataset.correct=answer.correct
+
+        button.addEventListener("click",selectAnswer)
+        answersContainer.appendChild(button)
+    })
+}
+
+function selectAnswer(event){
+    if(answersDisabled) return
+
+    answersDisabled=true
+
+    const selectedButton =event.target;
+    const isCorrect=selectedButton.dataset.correct ==="true"
+
+    Array.from(answersContainer.children).forEach(button =>{
+        if(button.dataset.correct ==="true"){
+            button.classList.add("correct");
+        }else{
+            button.classList.add("incorrect");
+        }
+    })
+
+    if(isCorrect){
+        score++;
+        scoreSpan.textContent=score
+    }
+
+    setTimeout(()=>{
+        currentQuestionIndex++;
+
+        if(currentQuestionIndex<quizQuestions.length){
+            showQuestion()
+        }
+        else{
+            showResult()
+        }
+    },1000)
+}
+
+function showResult(){
+    quizScreen.classList.remove("active")
+    resultScreen.classList.add("active")
+
+    finalScoreSpan.textContent=score;
+    
+    const percentage =(score/quizQuestions.length) *100
+    if (percentage === 100) {
+    resultMessage.textContent = "Perfect! You're a genius!";
+  } else if (percentage >= 80) {
+    resultMessage.textContent = "Great job! You know your stuff!";
+  } else if (percentage >= 60) {
+    resultMessage.textContent = "Good effort! Keep learning!";
+  } else if (percentage >= 40) {
+    resultMessage.textContent = "Ur almost near to fail concentrate on ur study";
+  } else {
+    resultMessage.textContent = "U performed very poor school ki poe sadukooo 1st";
+  }
+}
+
+function Home(){
+    window.open("quiz-levels.html","_self")
+}
+function restartQuiz(){
+   resultScreen.classList.remove("active");
+  startQuiz();
+}
+function Next(){
+  window.open("question4.html","_self")
+}
+    </script>
+</body>
+</html>

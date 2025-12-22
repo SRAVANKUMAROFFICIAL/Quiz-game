@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level-1</title>
+    <link rel="stylesheet" href="question1.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <div class="screen active" id="starting">
+            <h1>Quizz Time...!</h1>
+            <h2>Level-1</h2>
+            <p>Test ur knowledge with these interesting questions...!</p><br>
+            <button id="starting-btn">Start Quiz</button>
+        </div>
+
+        <div class="screen" id="quizstart">
+
+            <div class="quiz-header">
+                <h2 id="questiontext">Question goes here</h2>
+                <div class="quiz-info">
+                    <p>Question <span id="present-qsn">1</span> of <span id="all-qns">5</span></p>
+                    <p>score : <span id="score">0</span></p>
+                </div>
+            </div>
+
+            <div id="answers-box" class="answers-box"></div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+        </div>
+
+        <div id="results" class="screen">
+            <h1>Quiz Results</h1>
+            <div class="result-info">
+                <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
+                <div id="result-message">Good Job...!</div>
+            </div>
+            <button id="restart-btn">Restart Quiz</button>
+            <button onclick="Next()">Next Level <i class="fa-solid fa-arrow-right"></i></button> <br><br>
+            <button onclick="Home()" id="restart-btn">Go To Home</button>
+        </div>
+
+    </div>
+
+    <script src="question.js"></script>
+</body>
+</html>

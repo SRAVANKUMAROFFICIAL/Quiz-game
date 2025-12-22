@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level-5</title>
+    <link rel="stylesheet" href="question2.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <div class="screen active" id="starting">
+            <h1>Quizz Time...!</h1>
+             <h2>Level-5</h2>
+            <p>Test ur knowledge with these interesting questions...!</p><br>
+            <button id="starting-btn">Start Quiz</button>
+        </div>
+
+        <div class="screen" id="quizstart">
+
+            <div class="quiz-header">
+                <h2 id="questiontext">Question goes here</h2>
+                <div class="quiz-info">
+                    <p>Question <span id="present-qsn">1</span> of <span id="all-qns">5</span></p>
+                    <p>score : <span id="score">0</span></p>
+                </div>
+            </div>
+
+            <div id="answers-box" class="answers-box"></div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+        </div>
+
+        <div id="results" class="screen">
+            <h1>Quiz Results</h1>
+            <div class="result-info">
+                <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
+                <div id="result-message">Good Job...!</div>
+            </div>
+            <button id="restart-btn">Restart Quiz</button>
+            <button onclick="Next()">Next Level <i class="fa-solid fa-arrow-right"></i></button> <br><br>
+            <button onclick="Home()" id="restart-btn">Go To Home</button>
+        </div>
+
+    </div>
+    
+    
+    
+    <script>
+        const startScreen = document.getElementById("starting");
+        const resultScreen = document.getElementById("results");
+        const startButton = document.getElementById("starting-btn");
+        const questionText = document.getElementById("questiontext");
+        const answersContainer = document.getElementById("answers-box");
+        const currentQuestionSpan = document.getElementById("present-qsn");
+        const totalQuestionsSpan = document.getElementById("all-qns");
+        const scoreSpan = document.getElementById("score");
+        const finalScoreSpan = document.getElementById("final-score");
+        const maxScoreSpan = document.getElementById("max-score");
+        const resultMessage = document.getElementById("result-message");
+        const restartButton = document.getElementById("restart-btn");
+        const progressBar = document.getElementById("progress");
+        const quizScreen = document.getElementById("quizstart");
+const quizQuestions = [
+  {
+    question: "Which city is known as the 'City of Love'?",
+    answers: [
+      { text: "New York", correct: false },
+      { text: "Paris", correct: true },
+      { text: "London", correct: false },
+      { text: "Dubai", correct: false },
+    ],
+  },
+  {
+    question: "Which planet has the strongest gravity?",
+    answers: [
+      { text: "Earth", correct: false },
+      { text: "Jupiter", correct: true },
+      { text: "Saturn", correct: false },
+      { text: "Uranus", correct: false },
+    ],
+  },
+  {
+    question: "Which instrument has black and white keys?",
+    answers: [
+      { text: "Guitar", correct: false },
+      { text: "Piano", correct: true },
+      { text: "Violin", correct: false },
+      { text: "Drums", correct: false },
+    ],
+  },
+  {
+    question: "Which country invented paper?",
+    answers: [
+      { text: "India", correct: false },
+      { text: "Egypt", correct: false },
+      { text: "China", correct: true },
+      { text: "Greece", correct: false },
+    ],
+  },
+  {
+    question: "Which vitamin do we get from sunlight?",
+    answers: [
+      { text: "Vitamin B", correct: false },
+      { text: "Vitamin D", correct: true },
+      { text: "Vitamin C", correct: false },
+      { text: "Vitamin A", correct: false },
+    ],
+  },
+  {
+    question: "Which continent has no permanent human population?",
+    answers: [
+      { text: "Antarctica", correct: true },
+      { text: "Australia", correct: false },
+      { text: "South America", correct: false },
+      { text: "Europe", correct: false },
+    ],
+  },
+  {
+    question: "Which animal is known for having a long neck?",
+    answers: [
+      { text: "Zebra", correct: false },
+      { text: "Giraffe", correct: true },
+      { text: "Deer", correct: false },
+      { text: "Horse", correct: false },
+    ],
+  },
+  {
+    question: "Which is the coldest place on Earth?",
+    answers: [
+      { text: "Russia", correct: false },
+      { text: "Arctic", correct: false },
+      { text: "Antarctica", correct: true },
+      { text: "Greenland", correct: false },
+    ],
+  },
+  {
+    question: "Which sport is played at Wimbledon?",
+    answers: [
+      { text: "Cricket", correct: false },
+      { text: "Tennis", correct: true },
+      { text: "Football", correct: false },
+      { text: "Basketball", correct: false },
+    ],
+  },
+  {
+    question: "Which river flows through Egypt?",
+    answers: [
+      { text: "Amazon", correct: false },
+      { text: "Nile", correct: true },
+      { text: "Yangtze", correct: false },
+      { text: "Ganges", correct: false },
+    ],
+  },
+  {
+    question: "Which animal is famous for changing its color?",
+    answers: [
+      { text: "Rabbit", correct: false },
+      { text: "Chameleon", correct: true },
+      { text: "Dog", correct: false },
+      { text: "Bear", correct: false },
+    ],
+  },
+  {
+    question: "Which natural disaster is measured on the Richter scale?",
+    answers: [
+      { text: "Flood", correct: false },
+      { text: "Earthquake", correct: true },
+      { text: "Tornado", correct: false },
+      { text: "Volcano eruption", correct: false },
+    ],
+  },
+  {
+    question: "Which is the smallest planet in our solar system?",
+    answers: [
+      { text: "Mars", correct: false },
+      { text: "Mercury", correct: true },
+      { text: "Pluto", correct: false },
+      { text: "Venus", correct: false },
+    ],
+  },
+  {
+    question: "Which famous scientist developed the theory of relativity?",
+    answers: [
+      { text: "Nikola Tesla", correct: false },
+      { text: "Albert Einstein", correct: true },
+      { text: "Isaac Newton", correct: false },
+      { text: "Stephen Hawking", correct: false },
+    ],
+  },
+  {
+    question: "Which Indian monument is one of the Seven Wonders of the World?",
+    answers: [
+      { text: "Charminar", correct: false },
+      { text: "Taj Mahal", correct: true },
+      { text: "Red Fort", correct: false },
+      { text: "Hawa Mahal", correct: false },
+    ],
+  }
+];
+
+let currentQuestionIndex = 0;
+let score = 0;
+let answersDisabled = false;
+
+totalQuestionsSpan.textContent = quizQuestions.length;
+maxScoreSpan.textContent = quizQuestions.length;
+
+startButton.addEventListener("click", startQuiz);
+restartButton.addEventListener("click", restartQuiz);
+
+function startQuiz() {
+  currentQuestionIndex = 0;
+  score = 0;
+  scoreSpan.textContent = 0;
+
+  startScreen.classList.remove("active");
+  quizScreen.classList.add("active");
+  showQuestion()
+}
+function showQuestion(){
+    answersDisabled=false;
+    const currentQuestion=quizQuestions[currentQuestionIndex]
+    currentQuestionSpan.textContent=currentQuestionIndex+1;
+    const progresspercent=(currentQuestionIndex/quizQuestions.length)*100;
+    progressBar.style.width=progresspercent+"%";
+    questionText.textContent=currentQuestion.question
+
+    answersContainer.innerHTML="";
+
+    currentQuestion.answers.forEach(answer =>{
+        const button =document.createElement("button")
+        button.textContent=answer.text
+        button.classList.add("answer-btn")
+        // its a property of a button element that allows to store the customedata.
+        button.dataset.correct=answer.correct
+
+        button.addEventListener("click",selectAnswer)
+        answersContainer.appendChild(button)
+    })
+}
+
+function selectAnswer(event){
+    if(answersDisabled) return
+
+    answersDisabled=true
+
+    const selectedButton =event.target;
+    const isCorrect=selectedButton.dataset.correct ==="true"
+
+    Array.from(answersContainer.children).forEach(button =>{
+        if(button.dataset.correct ==="true"){
+            button.classList.add("correct");
+        }else{
+            button.classList.add("incorrect");
+        }
+    })
+
+    if(isCorrect){
+        score++;
+        scoreSpan.textContent=score
+    }
+
+    setTimeout(()=>{
+        currentQuestionIndex++;
+
+        if(currentQuestionIndex<quizQuestions.length){
+            showQuestion()
+        }
+        else{
+            showResult()
+        }
+    },1000)
+}
+
+function showResult(){
+    quizScreen.classList.remove("active")
+    resultScreen.classList.add("active")
+
+    finalScoreSpan.textContent=score;
+    
+     const percentage =(score/quizQuestions.length) *100
+    if (percentage === 100) {
+    resultMessage.textContent = "Perfect! You're a genius!";
+  } else if (percentage >= 80) {
+    resultMessage.textContent = "Great job! You know your stuff!";
+  } else if (percentage >= 60) {
+    resultMessage.textContent = "Good effort! Keep learning!";
+  } else if (percentage >= 40) {
+    resultMessage.textContent = "Ur almost near to fail concentrate on ur study";
+  } else {
+    resultMessage.textContent = "U performed very poor school ki poe sadukooo 1st";
+  }
+}
+
+function Home(){
+    window.open("quiz-levels.html","_self")
+}
+function restartQuiz(){
+   resultScreen.classList.remove("active");
+  startQuiz();
+}
+function Next(){
+  window.open("question6.html","_self")
+}
+    </script>
+</body>
+</html>
