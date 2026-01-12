@@ -72,66 +72,186 @@ const resultMessage = document.getElementById("result-message");
 const progressBar = document.getElementById("progress");
 
 const questionPool = [
-  { question: "Which planet is known as the Morning Star?", answers: [
-    { text: "Mars", correct: false }, { text: "Venus", correct: true },
-    { text: "Mercury", correct: false }, { text: "Neptune", correct: false }
-  ]},
-  { question: "Festival of lights in India?", answers: [
-    { text: "Holi", correct: false }, { text: "Diwali", correct: true },
-    { text: "Pongal", correct: false }, { text: "Eid", correct: false }
-  ]},
-  { question: "Which gas do humans breathe?", answers: [
-    { text: "Oxygen", correct: true }, { text: "CO2", correct: false },
-    { text: "Hydrogen", correct: false }, { text: "Nitrogen", correct: false }
-  ]},
-  { question: "Colors in a rainbow?", answers: [
-    { text: "5", correct: false }, { text: "6", correct: false },
-    { text: "7", correct: true }, { text: "8", correct: false }
-  ]},
-  { question: "First Prime Minister of India?", answers: [
-    { text: "Gandhi", correct: false }, { text: "Nehru", correct: true },
-    { text: "Ambedkar", correct: false }, { text: "Bose", correct: false }
-  ]},
-  { question: "Bird that mimics humans?", answers: [
-    { text: "Parrot", correct: true }, { text: "Crow", correct: false },
-    { text: "Eagle", correct: false }, { text: "Sparrow", correct: false }
-  ]},
-  { question: "Great Wall country?", answers: [
-    { text: "China", correct: true }, { text: "Japan", correct: false },
-    { text: "Korea", correct: false }, { text: "Russia", correct: false }
-  ]},
-  { question: "Device to store data?", answers: [
-    { text: "Hard Disk", correct: true }, { text: "Oven", correct: false },
-    { text: "TV", correct: false }, { text: "Fan", correct: false }
-  ]},
-  { question: "Players in football team?", answers: [
-    { text: "9", correct: false }, { text: "10", correct: false },
-    { text: "11", correct: true }, { text: "12", correct: false }
-  ]},
-  { question: "Largest water body?", answers: [
-    { text: "Pacific Ocean", correct: true }, { text: "Indian Ocean", correct: false },
-    { text: "Atlantic", correct: false }, { text: "Arctic", correct: false }
-  ]},
-  { question: "Fastest land animal?", answers: [
-    { text: "Cheetah", correct: true }, { text: "Lion", correct: false },
-    { text: "Horse", correct: false }, { text: "Tiger", correct: false }
-  ]},
-  { question: "Capital of India?", answers: [
-    { text: "Delhi", correct: true }, { text: "Mumbai", correct: false },
-    { text: "Chennai", correct: false }, { text: "Kolkata", correct: false }
-  ]},
-  { question: "Hardest substance?", answers: [
-    { text: "Diamond", correct: true }, { text: "Iron", correct: false },
-    { text: "Gold", correct: false }, { text: "Silver", correct: false }
-  ]},
-  { question: "Nearest planet to Sun?", answers: [
-    { text: "Mercury", correct: true }, { text: "Venus", correct: false },
-    { text: "Earth", correct: false }, { text: "Mars", correct: false }
-  ]},
-  { question: "National bird of India?", answers: [
-    { text: "Peacock", correct: true }, { text: "Parrot", correct: false },
-    { text: "Crow", correct: false }, { text: "Eagle", correct: false }
-  ]}
+  {
+    question: "Which of the following numbers is divisible by both 3 and 9?",
+    answers: [
+      { text: "378", correct: true },
+      { text: "372", correct: false },
+      { text: "384", correct: false },
+      { text: "396", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 4 but NOT by 8?",
+    answers: [
+      { text: "124", correct: true },
+      { text: "128", correct: false },
+      { text: "256", correct: false },
+      { text: "512", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 6 and 10?",
+    answers: [
+      { text: "180", correct: true },
+      { text: "120", correct: false },
+      { text: "150", correct: false },
+      { text: "210", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 11?",
+    answers: [
+      { text: "2,739", correct: false },
+      { text: "3,168", correct: false },
+      { text: "4,851", correct: true },
+      { text: "5,412", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 8 and 3?",
+    answers: [
+      { text: "456", correct: true },
+      { text: "432", correct: false },
+      { text: "468", correct: false },
+      { text: "492", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 12 but NOT by 18?",
+    answers: [
+      { text: "84", correct: true },
+      { text: "72", correct: false },
+      { text: "108", correct: false },
+      { text: "144", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 16?",
+    answers: [
+      { text: "1,264", correct: false },
+      { text: "1,280", correct: true },
+      { text: "1,296", correct: false },
+      { text: "1,312", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 9 but NOT by 3?",
+    answers: [
+      { text: "Impossible", correct: true },
+      { text: "81", correct: false },
+      { text: "72", correct: false },
+      { text: "99", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 15?",
+    answers: [
+      { text: "345", correct: true },
+      { text: "352", correct: false },
+      { text: "375", correct: false },
+      { text: "390", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 24?",
+    answers: [
+      { text: "936", correct: true },
+      { text: "948", correct: false },
+      { text: "960", correct: false },
+      { text: "972", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 25?",
+    answers: [
+      { text: "3,725", correct: true },
+      { text: "3,720", correct: false },
+      { text: "3,730", correct: false },
+      { text: "3,740", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by both 8 and 9?",
+    answers: [
+      { text: "648", correct: true },
+      { text: "576", correct: false },
+      { text: "720", correct: false },
+      { text: "864", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 27?",
+    answers: [
+      { text: "1,053", correct: false },
+      { text: "1,080", correct: false },
+      { text: "1,134", correct: true },
+      { text: "1,161", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 20 but NOT by 40?",
+    answers: [
+      { text: "180", correct: true },
+      { text: "160", correct: false },
+      { text: "200", correct: false },
+      { text: "240", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 18?",
+    answers: [
+      { text: "522", correct: true },
+      { text: "528", correct: false },
+      { text: "534", correct: false },
+      { text: "540", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 36?",
+    answers: [
+      { text: "1,404", correct: true },
+      { text: "1,428", correct: false },
+      { text: "1,440", correct: false },
+      { text: "1,476", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 45?",
+    answers: [
+      { text: "675", correct: true },
+      { text: "690", correct: false },
+      { text: "705", correct: false },
+      { text: "720", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by both 6 and 14?",
+    answers: [
+      { text: "168", correct: true },
+      { text: "154", correct: false },
+      { text: "196", correct: false },
+      { text: "210", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 72?",
+    answers: [
+      { text: "1,296", correct: true },
+      { text: "1,332", correct: false },
+      { text: "1,368", correct: false },
+      { text: "1,404", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by both 9 and 11?",
+    answers: [
+      { text: "1,089", correct: true },
+      { text: "1,098", correct: false },
+      { text: "1,122", correct: false },
+      { text: "1,188", correct: false },
+    ],
+  },
 ];
 
 const QUESTIONS_PER_LEVEL = 5;

@@ -67,61 +67,141 @@ const progressBar = document.getElementById("progress");
 
 const questionPool = [
   {
-    question: "Which country is home to the Great Pyramid of Giza?",
+    question: "A number is divisible by 1 if:",
     answers: [
-      { text: "India", correct: false },
-      { text: "China", correct: false },
-      { text: "Egypt", correct: true },
-      { text: "Mexico", correct: false },
+      { text: "It is even", correct: false },
+      { text: "It is odd", correct: false },
+      { text: "It is any number", correct: true },
+      { text: "It ends in 0", correct: false },
     ],
   },
   {
-    question: "Which organ pumps blood throughout the human body?",
+    question: "Which number is divisible by 2?",
     answers: [
-      { text: "Heart", correct: true },
-      { text: "Brain", correct: false },
-      { text: "Liver", correct: false },
-      { text: "Lungs", correct: false },
+      { text: "135", correct: false },
+      { text: "248", correct: true },
+      { text: "777", correct: false },
+      { text: "951", correct: false },
     ],
   },
   {
-    question: "What is the boiling point of water in Celsius?",
+    question: "Which number is divisible by 3?",
     answers: [
-      { text: "50°C", correct: false },
-      { text: "75°C", correct: false },
-      { text: "100°C", correct: true },
-      { text: "150°C", correct: false },
+      { text: "124", correct: false },
+      { text: "222", correct: true },
+      { text: "341", correct: false },
+      { text: "520", correct: false },
     ],
   },
   {
-    question: "Which shape has 3 sides?",
+    question: "Which number is divisible by 4?",
     answers: [
-      { text: "Square", correct: false },
-      { text: "Circle", correct: false },
-      { text: "Triangle", correct: true },
-      { text: "Hexagon", correct: false },
+      { text: "318", correct: false },
+      { text: "412", correct: true },
+      { text: "227", correct: false },
+      { text: "159", correct: false },
     ],
   },
   {
-    question: "Which is the largest mammal in the world?",
+    question: "Which number is divisible by 5?",
     answers: [
-      { text: "Elephant", correct: false },
-      { text: "Blue Whale", correct: true },
-      { text: "Giraffe", correct: false },
-      { text: "Rhino", correct: false },
+      { text: "143", correct: false },
+      { text: "670", correct: true },
+      { text: "392", correct: false },
+      { text: "811", correct: false },
     ],
   },
   {
-    question: "How many continents are there?",
+    question: "Which number is divisible by 6?",
     answers: [
-      { text: "5", correct: false },
-      { text: "6", correct: false },
-      { text: "7", correct: true },
-      { text: "8", correct: false },
+      { text: "21", correct: true },
+      { text: "25", correct: false },
+      { text: "49", correct: false },
+      { text: "55", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 7?",
+    answers: [
+      { text: "28", correct: true },
+      { text: "30", correct: false },
+      { text: "45", correct: false },
+      { text: "62", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 8?",
+    answers: [
+      { text: "216", correct: true },
+      { text: "215", correct: false },
+      { text: "214", correct: false },
+      { text: "213", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 9?",
+    answers: [
+      { text: "234", correct: true },
+      { text: "235", correct: false },
+      { text: "236", correct: false },
+      { text: "237", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 10?",
+    answers: [
+      { text: "111", correct: false },
+      { text: "250", correct: true },
+      { text: "333", correct: false },
+      { text: "777", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 11?",
+    answers: [
+      { text: "121", correct: true },
+      { text: "131", correct: false },
+      { text: "141", correct: false },
+      { text: "151", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 12?",
+    answers: [
+      { text: "48", correct: true },
+      { text: "50", correct: false },
+      { text: "52", correct: false },
+      { text: "54", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 15?",
+    answers: [
+      { text: "45", correct: true },
+      { text: "32", correct: false },
+      { text: "28", correct: false },
+      { text: "41", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 16?",
+    answers: [
+      { text: "64", correct: true },
+      { text: "66", correct: false },
+      { text: "68", correct: false },
+      { text: "70", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 20?",
+    answers: [
+      { text: "80", correct: true },
+      { text: "82", correct: false },
+      { text: "84", correct: false },
+      { text: "86", correct: false },
     ],
   },
 ];
-
 const QUESTIONS_PER_LEVEL = 5;
 
 let quizQuestions = [];

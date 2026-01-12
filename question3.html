@@ -69,96 +69,185 @@ const maxScoreSpan = document.getElementById("max-score");
 
 const resultMessage = document.getElementById("result-message");
 const progressBar = document.getElementById("progress");
-
 const questionPool = [
   {
-    question: "Which animal is known as the King of the Jungle?",
+    question: "Which of the following numbers is divisible by 3?",
     answers: [
-      { text: "Tiger", correct: false },
-      { text: "Lion", correct: true },
-      { text: "Elephant", correct: false },
-      { text: "Giraffe", correct: false },
+      { text: "247", correct: false },
+      { text: "462", correct: true },
+      { text: "581", correct: false },
+      { text: "794", correct: false },
     ],
   },
   {
-    question: "Which gas do plants absorb from the atmosphere?",
+    question: "Which number is divisible by 4?",
     answers: [
-      { text: "Oxygen", correct: false },
-      { text: "Carbon Dioxide", correct: true },
-      { text: "Nitrogen", correct: false },
-      { text: "Helium", correct: false },
+      { text: "3,118", correct: false },
+      { text: "5,432", correct: true },
+      { text: "7,219", correct: false },
+      { text: "9,815", correct: false },
     ],
   },
   {
-    question: "Which continent is the largest in the world?",
+    question: "Which number is divisible by 5 and 10?",
     answers: [
-      { text: "Africa", correct: false },
-      { text: "Asia", correct: true },
-      { text: "North America", correct: false },
-      { text: "Europe", correct: false },
+      { text: "125", correct: false },
+      { text: "250", correct: true },
+      { text: "375", correct: false },
+      { text: "495", correct: false },
     ],
   },
   {
-    question: "Who invented the light bulb?",
+    question: "Which of the following numbers is divisible by 6?",
     answers: [
-      { text: "Nikola Tesla", correct: false },
-      { text: "Alexander Graham Bell", correct: false },
-      { text: "Thomas Edison", correct: true },
-      { text: "Isaac Newton", correct: false },
+      { text: "214", correct: false },
+      { text: "342", correct: true },
+      { text: "455", correct: false },
+      { text: "781", correct: false },
     ],
   },
   {
-    question: "Which is the fastest land animal?",
+    question: "Which number is divisible by 8?",
     answers: [
-      { text: "Horse", correct: false },
-      { text: "Cheetah", correct: true },
-      { text: "Lion", correct: false },
-      { text: "Leopard", correct: false },
+      { text: "1,432", correct: true },
+      { text: "1,438", correct: false },
+      { text: "1,446", correct: false },
+      { text: "1,452", correct: false },
     ],
   },
   {
-    question: "How many planets are in our solar system?",
+    question: "Which number is divisible by 9?",
     answers: [
-      { text: "7", correct: false },
-      { text: "8", correct: true },
-      { text: "9", correct: false },
-      { text: "10", correct: false },
+      { text: "1,254", correct: false },
+      { text: "2,457", correct: false },
+      { text: "3,618", correct: true },
+      { text: "4,923", correct: false },
     ],
   },
   {
-    question: "Which country invented Pizza?",
+    question: "Which number is divisible by 11?",
     answers: [
-      { text: "Italy", correct: true },
-      { text: "USA", correct: false },
-      { text: "Spain", correct: false },
-      { text: "France", correct: false },
+      { text: "1,243", correct: false },
+      { text: "2,541", correct: false },
+      { text: "3,663", correct: true },
+      { text: "4,719", correct: false },
     ],
   },
   {
-    question: "What is the hardest natural substance?",
+    question: "Which of the following numbers is divisible by 12?",
     answers: [
-      { text: "Gold", correct: false },
-      { text: "Iron", correct: false },
-      { text: "Diamond", correct: true },
-      { text: "Silver", correct: false },
+      { text: "324", correct: true },
+      { text: "350", correct: false },
+      { text: "418", correct: false },
+      { text: "512", correct: false },
     ],
   },
   {
-    question: "Which planet is closest to the Sun?",
+    question: "Which number is divisible by 15?",
     answers: [
-      { text: "Earth", correct: false },
-      { text: "Venus", correct: false },
-      { text: "Mercury", correct: true },
-      { text: "Mars", correct: false },
+      { text: "225", correct: true },
+      { text: "238", correct: false },
+      { text: "245", correct: false },
+      { text: "259", correct: false },
     ],
   },
   {
-    question: "Which is the longest river in the world?",
+    question: "Which number is divisible by 16?",
     answers: [
-      { text: "Amazon River", correct: true },
-      { text: "Nile River", correct: false },
-      { text: "Yangtze River", correct: false },
-      { text: "Ganga River", correct: false },
+      { text: "1,024", correct: true },
+      { text: "1,030", correct: false },
+      { text: "1,048", correct: false },
+      { text: "1,056", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 18?",
+    answers: [
+      { text: "324", correct: true },
+      { text: "342", correct: false },
+      { text: "356", correct: false },
+      { text: "378", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 20?",
+    answers: [
+      { text: "520", correct: true },
+      { text: "540", correct: false },
+      { text: "560", correct: false },
+      { text: "580", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 24?",
+    answers: [
+      { text: "576", correct: true },
+      { text: "588", correct: false },
+      { text: "612", correct: false },
+      { text: "648", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 25?",
+    answers: [
+      { text: "1,250", correct: true },
+      { text: "1,240", correct: false },
+      { text: "1,230", correct: false },
+      { text: "1,220", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 27?",
+    answers: [
+      { text: "729", correct: true },
+      { text: "756", correct: false },
+      { text: "783", correct: false },
+      { text: "810", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 30?",
+    answers: [
+      { text: "630", correct: true },
+      { text: "645", correct: false },
+      { text: "660", correct: false },
+      { text: "675", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 36?",
+    answers: [
+      { text: "1,296", correct: true },
+      { text: "1,314", correct: false },
+      { text: "1,332", correct: false },
+      { text: "1,350", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 40?",
+    answers: [
+      { text: "1,280", correct: true },
+      { text: "1,300", correct: false },
+      { text: "1,320", correct: false },
+      { text: "1,340", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 45?",
+    answers: [
+      { text: "405", correct: true },
+      { text: "415", correct: false },
+      { text: "425", correct: false },
+      { text: "435", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 50?",
+    answers: [
+      { text: "1,250", correct: true },
+      { text: "1,275", correct: false },
+      { text: "1,300", correct: false },
+      { text: "1,325", correct: false },
     ],
   },
 ];

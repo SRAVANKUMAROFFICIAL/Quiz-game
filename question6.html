@@ -68,98 +68,276 @@ const resultMessage = document.getElementById("result-message");
 const progressBar = document.getElementById("progress");
 
 const questionPool = [
-
-  { question: "Which continent is India located in?", answers:[
-    {text:"Europe",correct:false},{text:"Asia",correct:true},{text:"Africa",correct:false},{text:"Australia",correct:false}
-  ]},
-  { question: "Which part of the computer is considered the brain?", answers:[
-    {text:"CPU",correct:true},{text:"Keyboard",correct:false},{text:"Mouse",correct:false},{text:"Monitor",correct:false}
-  ]},
-  { question: "What is the freezing point of water?", answers:[
-    {text:"10°C",correct:false},{text:"0°C",correct:true},{text:"100°C",correct:false},{text:"50°C",correct:false}
-  ]},
-  { question: "Who is known as the Father of the Nation in India?", answers:[
-    {text:"Jawaharlal Nehru",correct:false},{text:"Mahatma Gandhi",correct:true},{text:"Sardar Patel",correct:false},{text:"Bhagat Singh",correct:false}
-  ]},
-  { question: "Which animal lays eggs?", answers:[
-    {text:"Dog",correct:false},{text:"Fish",correct:true},{text:"Lion",correct:false},{text:"Giraffe",correct:false}
-  ]},
-  { question: "What do we call a shape with four sides?", answers:[
-    {text:"Triangle",correct:false},{text:"Quadrilateral",correct:true},{text:"Pentagon",correct:false},{text:"Hexagon",correct:false}
-  ]},
-  { question: "Which planet is famous for its red appearance?", answers:[
-    {text:"Venus",correct:false},{text:"Mars",correct:true},{text:"Mercury",correct:false},{text:"Saturn",correct:false}
-  ]},
-  { question: "What is the national flower of India?", answers:[
-    {text:"Rose",correct:false},{text:"Lotus",correct:true},{text:"Jasmine",correct:false},{text:"Sunflower",correct:false}
-  ]},
-  { question: "Which festival celebrates the victory of good over evil?", answers:[
-    {text:"Christmas",correct:false},{text:"Diwali",correct:true},{text:"Eid",correct:false},{text:"Pongal",correct:false}
-  ]},
-  { question: "Which device shows time?", answers:[
-    {text:"Clock",correct:true},{text:"Radio",correct:false},{text:"Lamp",correct:false},{text:"Computer",correct:false}
-  ]},
-
-  { question: "Which planet is closest to the Sun?", answers:[
-    {text:"Earth",correct:false},{text:"Mercury",correct:true},{text:"Venus",correct:false},{text:"Mars",correct:false}
-  ]},
-  { question: "How many hours are there in a day?", answers:[
-    {text:"12",correct:false},{text:"24",correct:true},{text:"48",correct:false},{text:"36",correct:false}
-  ]},
-  { question: "Largest ocean in the world?", answers:[
-    {text:"Atlantic",correct:false},{text:"Indian",correct:false},{text:"Pacific",correct:true},{text:"Arctic",correct:false}
-  ]},
-  { question: "Fastest land animal?", answers:[
-    {text:"Horse",correct:false},{text:"Cheetah",correct:true},{text:"Lion",correct:false},{text:"Tiger",correct:false}
-  ]},
-  { question: "Capital of India?", answers:[
-    {text:"Mumbai",correct:false},{text:"Delhi",correct:true},{text:"Chennai",correct:false},{text:"Kolkata",correct:false}
-  ]},
-  { question: "Largest mammal?", answers:[
-    {text:"Elephant",correct:false},{text:"Blue Whale",correct:true},{text:"Rhino",correct:false},{text:"Hippo",correct:false}
-  ]},
-  { question: "Gas used for breathing?", answers:[
-    {text:"Oxygen",correct:true},{text:"CO2",correct:false},{text:"Nitrogen",correct:false},{text:"Helium",correct:false}
-  ]},
-  { question: "Which planet has rings?", answers:[
-    {text:"Mars",correct:false},{text:"Saturn",correct:true},{text:"Earth",correct:false},{text:"Venus",correct:false}
-  ]},
-  { question: "Which bird cannot fly?", answers:[
-    {text:"Sparrow",correct:false},{text:"Ostrich",correct:true},{text:"Crow",correct:false},{text:"Eagle",correct:false}
-  ]},
-  { question: "Inventor of telephone?", answers:[
-    {text:"Newton",correct:false},{text:"Alexander Graham Bell",correct:true},{text:"Edison",correct:false},{text:"Tesla",correct:false}
-  ]},
-  { question: "Which metal is liquid?", answers:[
-    {text:"Iron",correct:false},{text:"Mercury",correct:true},{text:"Gold",correct:false},{text:"Silver",correct:false}
-  ]},
-  { question: "How many continents are there?", answers:[
-    {text:"5",correct:false},{text:"6",correct:false},{text:"7",correct:true},{text:"8",correct:false}
-  ]},
-  { question: "Largest bone in human body?", answers:[
-    {text:"Skull",correct:false},{text:"Femur",correct:true},{text:"Spine",correct:false},{text:"Rib",correct:false}
-  ]},
-  { question: "Currency of Japan?", answers:[
-    {text:"Dollar",correct:false},{text:"Yen",correct:true},{text:"Won",correct:false},{text:"Euro",correct:false}
-  ]},
-  { question: "Which organ pumps blood?", answers:[
-    {text:"Brain",correct:false},{text:"Heart",correct:true},{text:"Lungs",correct:false},{text:"Kidney",correct:false}
-  ]},
-  { question: "National animal of India?", answers:[
-    {text:"Elephant",correct:false},{text:"Tiger",correct:true},{text:"Lion",correct:false},{text:"Leopard",correct:false}
-  ]},
-  { question: "Planet known as Morning Star?", answers:[
-    {text:"Venus",correct:true},{text:"Mars",correct:false},{text:"Mercury",correct:false},{text:"Jupiter",correct:false}
-  ]},
-  { question: "Which instrument measures temperature?", answers:[
-    {text:"Barometer",correct:false},{text:"Thermometer",correct:true},{text:"Altimeter",correct:false},{text:"Hygrometer",correct:false}
-  ]},
-  { question: "Which food is rich in protein?", answers:[
-    {text:"Rice",correct:false},{text:"Egg",correct:true},{text:"Sugar",correct:false},{text:"Butter",correct:false}
-  ]},
-  { question: "First man on Moon?", answers:[
-    {text:"Buzz Aldrin",correct:false},{text:"Neil Armstrong",correct:true},{text:"Yuri Gagarin",correct:false},{text:"Collins",correct:false}
-  ]}
+  {
+    question: "Which number is divisible by 8, 9, and 11?",
+    answers: [
+      { text: "792", correct: true },
+      { text: "864", correct: false },
+      { text: "880", correct: false },
+      { text: "990", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 27 and 16?",
+    answers: [
+      { text: "432", correct: true },
+      { text: "864", correct: false },
+      { text: "1296", correct: false },
+      { text: "1728", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 36 but NOT divisible by 12?",
+    answers: [
+      { text: "Impossible", correct: true },
+      { text: "72", correct: false },
+      { text: "108", correct: false },
+      { text: "144", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 7, 8, and 9?",
+    answers: [
+      { text: "504", correct: true },
+      { text: "648", correct: false },
+      { text: "720", correct: false },
+      { text: "756", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 25, 18, and 4?",
+    answers: [
+      { text: "900", correct: true },
+      { text: "600", correct: false },
+      { text: "1200", correct: false },
+      { text: "1800", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 121 and 9?",
+    answers: [
+      { text: "1089", correct: true },
+      { text: "1210", correct: false },
+      { text: "1331", correct: false },
+      { text: "1452", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 32 and 27?",
+    answers: [
+      { text: "864", correct: true },
+      { text: "1296", correct: false },
+      { text: "1728", correct: false },
+      { text: "2592", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 99 and 8?",
+    answers: [
+      { text: "792", correct: true },
+      { text: "880", correct: false },
+      { text: "1188", correct: false },
+      { text: "1584", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 45 but NOT divisible by 15?",
+    answers: [
+      { text: "Impossible", correct: true },
+      { text: "90", correct: false },
+      { text: "135", correct: false },
+      { text: "180", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 11, 12, and 15?",
+    answers: [
+      { text: "660", correct: true },
+      { text: "720", correct: false },
+      { text: "990", correct: false },
+      { text: "1320", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 16, 25, and 9?",
+    answers: [
+      { text: "3600", correct: true },
+      { text: "2400", correct: false },
+      { text: "4800", correct: false },
+      { text: "7200", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 125 and 27?",
+    answers: [
+      { text: "3375", correct: true },
+      { text: "2500", correct: false },
+      { text: "3750", correct: false },
+      { text: "4500", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 72 and 25?",
+    answers: [
+      { text: "1800", correct: true },
+      { text: "3600", correct: false },
+      { text: "2400", correct: false },
+      { text: "3000", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 64 and 9?",
+    answers: [
+      { text: "576", correct: true },
+      { text: "640", correct: false },
+      { text: "720", correct: false },
+      { text: "768", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 8, 15, and 11?",
+    answers: [
+      { text: "1320", correct: true },
+      { text: "1200", correct: false },
+      { text: "1440", correct: false },
+      { text: "1650", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 144 and 5?",
+    answers: [
+      { text: "720", correct: true },
+      { text: "1440", correct: false },
+      { text: "1800", correct: false },
+      { text: "2160", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 81 and 16?",
+    answers: [
+      { text: "1296", correct: true },
+      { text: "1620", correct: false },
+      { text: "1728", correct: false },
+      { text: "1944", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 49 and 6?",
+    answers: [
+      { text: "294", correct: true },
+      { text: "343", correct: false },
+      { text: "392", correct: false },
+      { text: "441", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 10, 9, and 8?",
+    answers: [
+      { text: "720", correct: true },
+      { text: "360", correct: false },
+      { text: "540", correct: false },
+      { text: "900", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 121 and 16?",
+    answers: [
+      { text: "1936", correct: true },
+      { text: "1760", correct: false },
+      { text: "2112", correct: false },
+      { text: "2240", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 18, 25, and 4?",
+    answers: [
+      { text: "1800", correct: true },
+      { text: "1200", correct: false },
+      { text: "2400", correct: false },
+      { text: "3000", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 27, 11, and 4?",
+    answers: [
+      { text: "1188", correct: true },
+      { text: "1320", correct: false },
+      { text: "1452", correct: false },
+      { text: "1584", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 32, 5, and 9?",
+    answers: [
+      { text: "1440", correct: true },
+      { text: "960", correct: false },
+      { text: "1920", correct: false },
+      { text: "2880", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 243?",
+    answers: [
+      { text: "2187", correct: true },
+      { text: "1944", correct: false },
+      { text: "1701", correct: false },
+      { text: "1620", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 20, 18, and 11?",
+    answers: [
+      { text: "1980", correct: true },
+      { text: "1760", correct: false },
+      { text: "2200", correct: false },
+      { text: "2640", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 128 and 9?",
+    answers: [
+      { text: "1152", correct: true },
+      { text: "1024", correct: false },
+      { text: "1280", correct: false },
+      { text: "1408", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 36, 25, and 4?",
+    answers: [
+      { text: "900", correct: true },
+      { text: "1800", correct: false },
+      { text: "3600", correct: false },
+      { text: "4500", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 512?",
+    answers: [
+      { text: "2048", correct: true },
+      { text: "1536", correct: false },
+      { text: "2560", correct: false },
+      { text: "3072", correct: false },
+    ],
+  },
+  {
+    question: "Which number is divisible by 9, 11, and 20?",
+    answers: [
+      { text: "1980", correct: true },
+      { text: "1760", correct: false },
+      { text: "2200", correct: false },
+      { text: "2640", correct: false },
+    ],
+  },
+  {
+    question: "Which of the following numbers is divisible by 360?",
+    answers: [
+      { text: "2520", correct: true },
+      { text: "2160", correct: false },
+      { text: "2880", correct: false },
+      { text: "3240", correct: false },
+    ],
+  },
 ];
 
 const QUESTIONS_PER_LEVEL = 5;
